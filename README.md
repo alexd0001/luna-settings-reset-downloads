@@ -1,70 +1,81 @@
-# LUNA Settings Reset Beta — macOS setup
+# LUNA Settings Reset
 
-<img src="icon.png" alt="Reset icon" width="96">
+<img src="icon.png" alt="LUNA Settings Reset icon" width="96">
 
-Author: **trinidub** · Contact: **alex@trinidub.de**
+**Inspect, back up, reset and restore LUNA’s global settings on macOS.**
 
-**Public download repository · Development source remains private.**
+LUNA Settings Reset is an independent utility by **trinidub** for the preference-reset workflow described by Universal Audio. It provides a small dashboard for checking the three settings locations, keeping backups and scheduling a reset or restore after LUNA has closed.
 
-[Download the latest beta release](https://github.com/alexd0001/luna-settings-reset-downloads/releases/latest)
+It can be useful when troubleshooting unexpected settings behavior or when UA Support recommends resetting preferences. It does not diagnose the cause of a hang or guarantee that resetting preferences will fix it.
 
-The release contains a `.lunaaddon` for LUNA and a separate macOS Setup ZIP for its required external helper. Importing the Add On alone does not install the helper.
+**macOS only · Beta 0.2.1 · Author: trinidub · Contact: alex@trinidub.de**
 
-## Requirements
+[Download the latest release](https://github.com/alexd0001/luna-settings-reset-downloads/releases/latest) · [Installation and operating guide](USAGE.md)
 
-- macOS and LUNA 3.1.2 or later.
-- **Node.js 22 or later, installed separately** from https://nodejs.org/. No Node runtime is included. The helper uses the Node executable present during setup; reinstall the helper if that executable moves.
-- Permission to run the setup and access the Desktop when macOS requests it.
+## What it does
 
-This is an independent, unnotarized beta. It is not an official Universal Audio product. Verify the download checksums before installation. A beta reset utility should be used only with independent backups.
+| Feature | Behavior |
+|---|---|
+| Status check | Reports whether LUNA is running, whether the settings locations exist and whether the settings JSON can be parsed. Checks are read-only. |
+| Backups | Lists recognized LUNA Settings Backup folders on your Desktop. |
+| Reset | Moves existing settings into a dated backup, then clears LUNA’s preferences domain. Requires acknowledgement and typing `RESET`. |
+| Restore | Stages the selected snapshot, keeps a safety backup of current settings, then restores the three supported locations. Requires acknowledgement and typing `RESTORE`. |
+| Scheduling | Waits for LUNA to be closed for at least three seconds. Pending requests can be cancelled and expire after 15 minutes. |
 
-## Installation
+The helper never quits or force-quits LUNA. Installing or opening the app does not start a reset or restore. **Closing the dashboard does not cancel a scheduled operation.**
 
-1. Download and extract the **entire macOS Setup ZIP**. Keep its contents together until setup is finished.
-2. Open **Install.command**, review its description and confirm with `y`. Do not run it with sudo. It installs only for your signed-in user.
-3. Import the separate **.lunaaddon** release asset into LUNA (or submit this public release repository through LUNA's import workflow).
-4. Open **LUNA Settings Reset.app** in your home **Applications** folder. It toggles the LUNA window when LUNA is running; otherwise it opens the local browser dashboard.
+## Download both packages
 
-The Installed table in LUNA Settings manages Add Ons; it is not a launcher. If LUNA retains the previous version in memory, quit and reopen LUNA after saving your work. The dashboard is always available at **http://localhost:8792/** while the helper runs.
+The latest release contains:
 
-The .lunaaddon cannot install the external macOS helper by itself. If the helper is missing, it displays setup instructions instead of a blank connection error.
+| File | Purpose |
+|---|---|
+| `LUNA-Settings-Reset-0.2.1.lunaaddon` | The Add On installed/imported by LUNA. |
+| `LUNA-Settings-Reset-macOS-Setup-0.2.1.zip` | The required external helper, installer and macOS launcher. |
+| `SHA256SUMS.txt` | Checksums for verifying those downloads. |
 
-## What the helper installs
+**Requirements:** macOS, LUNA 3.1.2 or later and separately installed **Node.js 22 or later**. Node is not bundled. The macOS launcher is locally signed, not Apple-notarized.
 
-- Runtime: `~/Library/Application Support/trinidub/LUNA Settings Reset/`
-- Launcher: `~/Applications/LUNA Settings Reset.app`
-- User LaunchAgent: `~/Library/LaunchAgents/de.alex.luna-settings-reset.plist`
-- Logs: `~/Library/Logs/LUNA Settings Reset/`
-- Last operation status: `~/Library/Application Support/LUNA Settings Reset/status.json`
+The external helper is needed because a reset must run after LUNA has quit. Importing the `.lunaaddon` alone cannot install that helper.
 
-The helper listens only on `127.0.0.1:8792`. It continues running after LUNA quits. The installer refuses an update while a reset or restore is pending. Previous installed runtime/launcher folders are retained with a `.previous-…` suffix when replaced.
+## Quick start
 
-## Use
+1. Install Node.js 22+ if necessary. Download and extract the **entire macOS Setup ZIP**.
+2. Open **Install.command**, read its explanation and confirm with `y`. Run as your normal macOS user, without `sudo`.
+3. Import the **.lunaaddon** into LUNA.
+4. Open **LUNA Settings Reset.app** from your home Applications folder (`~/Applications`). The local dashboard is also available at **http://localhost:8792/** while the helper runs.
+5. Review **Status check** before choosing an operation. Follow the [reset](USAGE.md#reset-luna-settings) or [restore](USAGE.md#restore-a-backup) instructions.
 
-Read-only status checks and backup listing do not change settings. For a reset, acknowledge the operation and type **RESET**. For a restore, select a recognized backup, acknowledge replacement and type **RESTORE**. The helper waits for LUNA to be closed for at least three seconds. A pending request expires after 15 minutes and can be cancelled before it starts. Closing the dashboard does not cancel it.
+The Installed table in LUNA Settings manages Add Ons; it does not launch them. The launcher toggles the LUNA window when LUNA is running, and opens the local browser dashboard otherwise. If LUNA retains an older page, save your work and restart LUNA once.
 
-The utility never quits or force-quits LUNA. Save your work and quit LUNA yourself. Do not reopen it until the operation reports completion.
+## Exact scope
 
-Only these current-user locations are reset:
+Only these locations in the current user’s home folder are reset:
 
-- `~/Library/Application Support/Universal Audio/workspace`
-- `~/Library/Preferences/com.uaudio.luna.plist`
-- `~/Library/Preferences/Universal Audio/LUNAprefs.json`
+```text
+~/Library/Application Support/Universal Audio/workspace
+~/Library/Preferences/com.uaudio.luna.plist
+~/Library/Preferences/Universal Audio/LUNAprefs.json
+```
 
-Existing items move into a dated **LUNA Settings Backup** folder on the Desktop. Resetting workspace requires signing into LUNA again. Restore first keeps a safety backup of the current settings. Sessions, audio, plug-ins and other Add Ons are not reset. The app clears only the `com.uaudio.luna` preferences domain.
+Existing items are moved into **LUNA Settings Backup …** folders on the Desktop. The utility also clears only the macOS `com.uaudio.luna` preferences domain. Resetting `workspace` requires signing in to LUNA again.
 
-These checks are not a diagnosis of LUNA hangs. A reset is not guaranteed to fix an exit hang. No actual reset occurs merely by installing or opening the app.
+Sessions, recordings, audio media, plug-ins, the LUNA application and other Add Ons are outside these reset targets. Keep independent backups before using beta software.
 
-## Uninstall
+## Documentation and troubleshooting
 
-Cancel any pending operation and wait for an active backup to finish. Then stop the user helper with `launchctl bootout gui/$(id -u)/de.alex.luna-settings-reset`. Remove its LaunchAgent plist, installed runtime folder and launcher using Finder. Remove the Add On through LUNA if desired. Keep Desktop backups if you may need them; they are not automatically removed.
+The [operating guide](USAGE.md) covers first-time installation, opening the app, status checks, reset, restore, cancellation, common errors, update and uninstall instructions.
 
-## License
+Based on [Universal Audio’s LUNA preference reset instructions](https://help.uaudio.com/hc/en-us/articles/360056953411-LUNA-Uninstall-Reinstall-Procedure-macOS). This is an independent utility and is not an official Universal Audio product.
 
-This beta permits installation and evaluation on your own devices. Original application code remains proprietary; redistribution and modified distributions require written permission from trinidub, subject to mandatory law. Third-party components retain their own licenses, included with the downloads. The full EULA drafts are not part of this public release and have not been activated.
+## Beta validation
 
-Packaged JavaScript can be inspected; minification does not provide technical copy protection. The development repository, test fixtures, private EULA drafts and signing/account material are not included.
+Version 0.2.1 passed **34 Node tests and 7 isolated shell tests**. Checks included runtime relocation, installer dry-run, archive integrity/privacy checks and the setup page shown when the helper is missing. Reset and restore tests used temporary fixtures rather than changing live user settings.
 
-## Validation status
+Installation on another Mac/account and a real settings operation there still require manual beta evaluation. These checks are not a guarantee against data loss or application hangs.
 
-The 0.2.1 beta passed 34 Node tests and 7 isolated shell tests. Release checks included relocation of the runtime/installer, installer dry-run, archive privacy audit, and the missing-helper setup page. Settings reset and restore were tested with temporary fixtures, not by changing the publisher’s live LUNA settings. Installation on a separate Mac/account is still a manual beta check. No Apple notarization is claimed.
+## License and repository contents
+
+This repository provides public downloads and user documentation. The development repository stays private. Limited installation/evaluation permission is in [LICENSE](LICENSE); third-party terms are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and `licenses/`.
+
+The full EULA drafts, personal address, test fixtures, credentials and development folders are not part of this public repository. Packaged JavaScript remains inspectable; minification is not technical copy protection.
