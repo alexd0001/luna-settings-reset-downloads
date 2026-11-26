@@ -1,0 +1,2 @@
+559fac1085efedf17df7c246b0f34fc1c6e8de3bdb65b9cd6b46c0d527a90b04  LUNA-Settings-Reset-0.2.1.lunaaddon
+97263c2505e007b98a907b1f055bac7593314fa3405a2f572fa2bda006f8fa07  LUNA-Settings-Reset-macOS-Setup-0.2.1.zip
