@@ -77,3 +77,7 @@ Installation on another Mac/account and a real settings operation there still re
 This repository provides public downloads and user documentation. The development repository stays private. Limited installation/evaluation permission is in [LICENSE](LICENSE); third-party terms are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and `licenses/`.
 
 The full EULA drafts, personal address, test fixtures, credentials and development folders are not part of this public repository. Packaged JavaScript remains inspectable; minification is not technical copy protection.
+
+## Download statistics
+
+[View download counts by version and file](stats/README.md). Updated daily, with downloadable CSV data and saved daily snapshots. These are aggregate GitHub downloads, not installations or unique users; repeat downloads and verification downloads are included. No tracking is added to the apps.
