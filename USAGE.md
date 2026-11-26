@@ -1,6 +1,6 @@
 # Installation and operating guide
 
-**LUNA Settings Reset Beta 0.2.1 · macOS only**
+**LUNA Settings Reset Beta 0.2.2 · macOS only**
 Author: **trinidub** · Support: **alex@trinidub.de**
 
 [Back to overview](README.md) · [Latest downloads](https://github.com/alexd0001/luna-settings-reset-downloads/releases/latest)

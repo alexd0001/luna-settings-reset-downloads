@@ -1,14 +1,12 @@
 # LUNA Settings Reset
 
-<img src="icon.png" alt="LUNA Settings Reset icon" width="96">
-
 **Inspect, back up, reset and restore LUNA’s global settings on macOS.**
 
 LUNA Settings Reset is an independent utility by **trinidub** for the preference-reset workflow described by Universal Audio. It provides a small dashboard for checking the three settings locations, keeping backups and scheduling a reset or restore after LUNA has closed.
 
 It can be useful when troubleshooting unexpected settings behavior or when UA Support recommends resetting preferences. It does not diagnose the cause of a hang or guarantee that resetting preferences will fix it.
 
-**macOS only · Beta 0.2.1 · Author: trinidub · Contact: alex@trinidub.de**
+**macOS only · Beta 0.2.2 · Author: trinidub · Contact: alex@trinidub.de**
 
 [Download the latest release](https://github.com/alexd0001/luna-settings-reset-downloads/releases/latest) · [Installation and operating guide](USAGE.md)
 
@@ -30,8 +28,8 @@ The latest release contains:
 
 | File | Purpose |
 |---|---|
-| `LUNA-Settings-Reset-0.2.1.lunaaddon` | The Add On installed/imported by LUNA. |
-| `LUNA-Settings-Reset-macOS-Setup-0.2.1.zip` | The required external helper, installer and macOS launcher. |
+| `LUNA-Settings-Reset-0.2.2.lunaaddon` | The Add On installed/imported by LUNA. |
+| `LUNA-Settings-Reset-macOS-Setup-0.2.2.zip` | The required external helper, installer and macOS launcher. |
 | `SHA256SUMS.txt` | Checksums for verifying those downloads. |
 
 **Requirements:** macOS, LUNA 3.1.2 or later and separately installed **Node.js 22 or later**. Node is not bundled. The macOS launcher is locally signed, not Apple-notarized.
@@ -70,7 +68,7 @@ Based on [Universal Audio’s LUNA preference reset instructions](https://help.u
 
 ## Beta validation
 
-Version 0.2.1 passed **34 Node tests and 7 isolated shell tests**. Checks included runtime relocation, installer dry-run, archive integrity/privacy checks and the setup page shown when the helper is missing. Reset and restore tests used temporary fixtures rather than changing live user settings.
+Version 0.2.2 passed **34 Node tests and 7 isolated shell tests**. Checks included runtime relocation, installer dry-run, archive integrity/privacy checks and the setup page shown when the helper is missing. Reset and restore tests used temporary fixtures rather than changing live user settings.
 
 Installation on another Mac/account and a real settings operation there still require manual beta evaluation. These checks are not a guarantee against data loss or application hangs.
 
