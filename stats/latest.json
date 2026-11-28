@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repository": "alexd0001/luna-settings-reset-downloads",
-  "sampled_at": "2026-11-27T09:00:26Z",
+  "sampled_at": "2026-11-28T15:42:10Z",
   "releases": [
     {
       "id": 459689804,
@@ -13,7 +13,7 @@
           "id": 796858703,
           "name": "LUNA-Settings-Reset-0.2.2.lunaaddon",
           "category": "add-on",
-          "downloads": 7516
+          "downloads": 24002
         },
         {
           "id": 796858700,

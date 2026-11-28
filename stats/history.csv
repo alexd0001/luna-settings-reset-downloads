@@ -11,3 +11,9 @@ sampled_at_utc,version,release_id,asset_id,file,category,downloads
 2026-11-27T09:00:26Z,v0.2.1,459598672,796530556,LUNA-Settings-Reset-0.2.1.lunaaddon,add-on,745
 2026-11-27T09:00:26Z,v0.2.1,459598672,796530555,LUNA-Settings-Reset-macOS-Setup-0.2.1.zip,helper/setup,1
 2026-11-27T09:00:26Z,v0.2.1,459598672,796530559,SHA256SUMS.txt,checksum (excluded),1
+2026-11-28T15:42:10Z,v0.2.2,459689804,796858703,LUNA-Settings-Reset-0.2.2.lunaaddon,add-on,24002
+2026-11-28T15:42:10Z,v0.2.2,459689804,796858700,LUNA-Settings-Reset-macOS-Setup-0.2.2.zip,helper/setup,2
+2026-11-28T15:42:10Z,v0.2.2,459689804,796858701,SHA256SUMS.txt,checksum (excluded),2
+2026-11-28T15:42:10Z,v0.2.1,459598672,796530556,LUNA-Settings-Reset-0.2.1.lunaaddon,add-on,745
+2026-11-28T15:42:10Z,v0.2.1,459598672,796530555,LUNA-Settings-Reset-macOS-Setup-0.2.1.zip,helper/setup,1
+2026-11-28T15:42:10Z,v0.2.1,459598672,796530559,SHA256SUMS.txt,checksum (excluded),1
