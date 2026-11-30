@@ -1,9 +1,19 @@
 # Installation and operating guide
 
-**LUNA Settings Reset Beta 0.2.2 · macOS only**
+**LUNA Settings Reset Beta 0.3.0 · macOS only**
 Author: **trinidub** · Support: **alex@trinidub.de**
 
-[Back to overview](README.md) · [Latest downloads](https://github.com/alexd0001/luna-settings-reset-downloads/releases/latest)
+[Public overview](https://github.com/alexd0001/luna-settings-reset-downloads) · [Latest downloads](https://github.com/alexd0001/luna-settings-reset-downloads/releases/latest)
+
+## Selective reset and named backups
+
+Choose the settings areas explicitly: **Workspace**, **LUNA preferences (plist/cache)** and/or **LUNA settings JSON**. Preferences and JSON are selected by default; Workspace is optional. Only resetting Workspace requests a new sign-in. The plist preference cache is cleared only when the plist area is selected.
+
+To save a working setup without resetting anything, enter a label such as **Stable studio setup** and choose **Schedule backup after LUNA quits**. The helper waits for LUNA to close, then copies the checked areas; the original settings and preference cache stay unchanged. Select all three areas for a complete settings snapshot. A fresh dated folder is created on the Desktop, so reusing a label never overwrites an older backup.
+
+New backups record their exact scope and completion state. Restoring a selective backup touches only its recorded areas, leaving all unselected settings alone. A new safety backup is made first. A selected item absent from a snapshot remains absent after restore. Legacy backups without scope metadata retain their original full-three-area restoration behavior. Incomplete snapshots are refused for automatic restoration.
+
+Backups remain local and may include account/workspace data. They are not session or audio backups. The helper never schedules work just because it is installed or opened, never quits LUNA automatically, and never resumes an interrupted scheduled operation.
 
 ## Before you start
 
@@ -48,8 +58,8 @@ These checks and refresh buttons do not reset or restore anything. Backups that 
 2. In **Schedule a reset**, check the acknowledgement and type **RESET** exactly.
 3. Click **Schedule reset after LUNA quits**.
 4. Quit LUNA yourself. The helper does not quit it for you. If LUNA is unresponsive, macOS Force Quit is a manual option; unsaved work may be lost.
-5. After LUNA has remained closed for at least three seconds, the helper moves the existing settings into a dated Desktop backup and clears LUNA’s preferences domain.
-6. Wait until the browser dashboard reports completion. Reopen LUNA and sign in again. Reconfigure global preferences as needed.
+5. After LUNA has remained closed for at least three seconds, the helper moves the existing settings into a dated Desktop backup and clears LUNA’s preference domain only when that area is selected.
+6. Wait until the browser dashboard reports completion. Reopen LUNA; sign in again if Workspace was reset. Reconfigure global preferences as needed.
 
 If LUNA is already closed when you schedule the operation from the browser, it can start after the same short delay. Do not reopen LUNA before completion.
 
@@ -142,4 +152,4 @@ Contact **alex@trinidub.de** with the app version, macOS/LUNA versions, the oper
 
 This is an independent beta by trinidub, not an official Universal Audio product. The included macOS launcher is locally signed but not Apple-notarized. Testing used isolated fixtures; installation and real settings operations on another Mac/account still need manual evaluation. There is no guarantee that a reset fixes a LUNA hang.
 
-[Limited evaluation permission](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [UA’s original preference reset instructions](https://help.uaudio.com/hc/en-us/articles/360056953411-LUNA-Uninstall-Reinstall-Procedure-macOS)
+[Limited evaluation permission](https://github.com/alexd0001/luna-settings-reset-downloads/blob/main/LICENSE) · [Third-party notices](https://github.com/alexd0001/luna-settings-reset-downloads/blob/main/THIRD-PARTY-NOTICES.md) · [UA’s original preference reset instructions](https://help.uaudio.com/hc/en-us/articles/360056953411-LUNA-Uninstall-Reinstall-Procedure-macOS)

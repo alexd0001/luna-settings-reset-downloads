@@ -1,2 +1,2 @@
-368d911fc528b10d451683f97d8eb1806af2d6e8354d47612b227aec275e2322  LUNA-Settings-Reset-0.2.2.lunaaddon
-658a778ac0207f236d1e97dca7af7178e279a583c50e2ae40ec26b6e12beed72  LUNA-Settings-Reset-macOS-Setup-0.2.2.zip
+bb17d40ca3e63a8715d2aa3cca8c74793ff32bdf7a030ce3b3fd21fadee17312  LUNA-Settings-Reset-0.3.0.lunaaddon
+83f46a60c11e149da928fec91f1f0db6aeab7a5b05f244a1c776ac7d4cc4a763  LUNA-Settings-Reset-macOS-Setup-0.3.0.zip

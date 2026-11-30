@@ -6,9 +6,19 @@ LUNA Settings Reset is an independent utility by **trinidub** for the preference
 
 It can be useful when troubleshooting unexpected settings behavior or when UA Support recommends resetting preferences. It does not diagnose the cause of a hang or guarantee that resetting preferences will fix it.
 
-**macOS only · Beta 0.2.2 · Author: trinidub · Contact: alex@trinidub.de**
+**macOS only · Beta 0.3.0 · Author: trinidub · Contact: alex@trinidub.de**
 
 [Download the latest release](https://github.com/alexd0001/luna-settings-reset-downloads/releases/latest) · [Installation and operating guide](USAGE.md)
+
+## Selective reset and named backups
+
+Choose the settings areas explicitly: **Workspace**, **LUNA preferences (plist/cache)** and/or **LUNA settings JSON**. Preferences and JSON are selected by default; Workspace is optional. Only resetting Workspace requests a new sign-in. The plist preference cache is cleared only when the plist area is selected.
+
+To save a working setup without resetting anything, enter a label such as **Stable studio setup** and choose **Schedule backup after LUNA quits**. The helper waits for LUNA to close, then copies the checked areas; the original settings and preference cache stay unchanged. Select all three areas for a complete settings snapshot. A fresh dated folder is created on the Desktop, so reusing a label never overwrites an older backup.
+
+New backups record their exact scope and completion state. Restoring a selective backup touches only its recorded areas, leaving all unselected settings alone. A new safety backup is made first. A selected item absent from a snapshot remains absent after restore. Legacy backups without scope metadata retain their original full-three-area restoration behavior. Incomplete snapshots are refused for automatic restoration.
+
+Backups remain local and may include account/workspace data. They are not session or audio backups. The helper never schedules work just because it is installed or opened, never quits LUNA automatically, and never resumes an interrupted scheduled operation.
 
 ## What it does
 
@@ -16,7 +26,7 @@ It can be useful when troubleshooting unexpected settings behavior or when UA Su
 |---|---|
 | Status check | Reports whether LUNA is running, whether the settings locations exist and whether the settings JSON can be parsed. Checks are read-only. |
 | Backups | Lists recognized LUNA Settings Backup folders on your Desktop. |
-| Reset | Moves existing settings into a dated backup, then clears LUNA’s preferences domain. Requires acknowledgement and typing `RESET`. |
+| Reset | Moves existing settings into a dated backup, then clears LUNA’s preference domain only when that area is selected. Requires acknowledgement and typing `RESET`. |
 | Restore | Stages the selected snapshot, keeps a safety backup of current settings, then restores the three supported locations. Requires acknowledgement and typing `RESTORE`. |
 | Scheduling | Waits for LUNA to be closed for at least three seconds. Pending requests can be cancelled and expire after 15 minutes. |
 
@@ -28,8 +38,8 @@ The latest release contains:
 
 | File | Purpose |
 |---|---|
-| `LUNA-Settings-Reset-0.2.2.lunaaddon` | The Add On installed/imported by LUNA. |
-| `LUNA-Settings-Reset-macOS-Setup-0.2.2.zip` | The required external helper, installer and macOS launcher. |
+| `LUNA-Settings-Reset-0.3.0.lunaaddon` | The Add On installed/imported by LUNA. |
+| `LUNA-Settings-Reset-macOS-Setup-0.3.0.zip` | The required external helper, installer and macOS launcher. |
 | `SHA256SUMS.txt` | Checksums for verifying those downloads. |
 
 **Requirements:** macOS, LUNA 3.1.2 or later and separately installed **Node.js 22 or later**. Node is not bundled. The macOS launcher is locally signed, not Apple-notarized.
@@ -68,7 +78,7 @@ Based on [Universal Audio’s LUNA preference reset instructions](https://help.u
 
 ## Beta validation
 
-Version 0.2.2 passed **34 Node tests and 7 isolated shell tests**. Checks included runtime relocation, installer dry-run, archive integrity/privacy checks and the setup page shown when the helper is missing. Reset and restore tests used temporary fixtures rather than changing live user settings.
+Version 0.3.0 passed **34 Node tests and 7 isolated shell tests**. Checks included runtime relocation, installer dry-run, archive integrity/privacy checks and the setup page shown when the helper is missing. Reset and restore tests used temporary fixtures rather than changing live user settings.
 
 Installation on another Mac/account and a real settings operation there still require manual beta evaluation. These checks are not a guarantee against data loss or application hangs.
 
