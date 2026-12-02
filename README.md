@@ -1,8 +1,6 @@
 # LUNA Settings Reset
 
-**Inspect, back up, reset and restore LUNA’s global settings on macOS.**
-
-LUNA Settings Reset is an independent utility by **trinidub** for the preference-reset workflow described by Universal Audio. It provides a small dashboard for checking the three settings locations, keeping backups and scheduling a reset or restore after LUNA has closed.
+Check, back up and selectively reset LUNA’s settings, then restore a saved setup when needed. Create named backups without resetting anything, choose which settings to reset, and let the helper wait until LUNA has closed before making changes.
 
 It can be useful when troubleshooting unexpected settings behavior or when UA Support recommends resetting preferences. It does not diagnose the cause of a hang or guarantee that resetting preferences will fix it.
 
@@ -74,7 +72,7 @@ Sessions, recordings, audio media, plug-ins, the LUNA application and other Add 
 
 The [operating guide](USAGE.md) covers first-time installation, opening the app, status checks, reset, restore, cancellation, common errors, update and uninstall instructions.
 
-Based on [Universal Audio’s LUNA preference reset instructions](https://help.uaudio.com/hc/en-us/articles/360056953411-LUNA-Uninstall-Reinstall-Procedure-macOS). This is an independent utility and is not an official Universal Audio product.
+An independent utility by **trinidub**, based on [Universal Audio’s LUNA preference reset instructions](https://help.uaudio.com/hc/en-us/articles/360056953411-LUNA-Uninstall-Reinstall-Procedure-macOS). It is not an official Universal Audio product.
 
 ## Beta validation
 
