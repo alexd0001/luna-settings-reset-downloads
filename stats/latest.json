@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "repository": "alexd0001/luna-settings-reset-downloads",
-  "sampled_at": "2026-12-06T15:49:33Z",
+  "sampled_at": "2026-12-07T19:55:34Z",
   "releases": [
     {
       "id": 467406884,
@@ -13,19 +13,19 @@
           "id": 826143642,
           "name": "LUNA-Settings-Reset-0.3.0.lunaaddon",
           "category": "add-on",
-          "downloads": 40199
+          "downloads": 54716
         },
         {
           "id": 826143648,
           "name": "LUNA-Settings-Reset-macOS-Setup-0.3.0.zip",
           "category": "helper/setup",
-          "downloads": 0
+          "downloads": 1
         },
         {
           "id": 826143643,
           "name": "SHA256SUMS.txt",
           "category": "checksum (excluded)",
-          "downloads": 0
+          "downloads": 1
         }
       ]
     },
@@ -91,7 +91,7 @@
           "id": 796530556,
           "name": "LUNA-Settings-Reset-0.2.1.lunaaddon",
           "category": "add-on",
-          "downloads": 2094
+          "downloads": 2177
         },
         {
           "id": 796530555,
