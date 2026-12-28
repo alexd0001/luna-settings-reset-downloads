@@ -1,6 +1,6 @@
 # Download statistics
 
-Last collected: **2026-12-27T13:39:11Z** (UTC).
+Last collected: **2026-12-28T16:57:58Z** (UTC).
 
 **Downloads, not installations or unique users.** Re-downloads, updates, automated clients and our own verification downloads are included. USB/offline transfers are not counted. Add-On and helper/setup downloads are shown separately; do not add them together to estimate users.
 
@@ -10,7 +10,7 @@ Collected daily by GitHub Actions from GitHub’s aggregate release counters. No
 
 | Version | Add-On downloads | Helper/setup downloads |
 | --- | ---: | ---: |
-| v0.3.0-listing.1 | 319217 | 5 |
+| v0.3.0-listing.1 | 336191 | 5 |
 | v0.3.0 | 34808 | 3 |
 | v0.2.2 | 48306 | 3 |
 | v0.2.1 | 2178 | 1 |
@@ -19,7 +19,7 @@ Collected daily by GitHub Actions from GitHub’s aggregate release counters. No
 
 | Version | File | Category | Downloads |
 | --- | --- | --- | ---: |
-| v0.3.0-listing.1 | LUNA-Settings-Reset-0.3.0.lunaaddon | add-on | 319217 |
+| v0.3.0-listing.1 | LUNA-Settings-Reset-0.3.0.lunaaddon | add-on | 336191 |
 | v0.3.0-listing.1 | LUNA-Settings-Reset-macOS-Setup-0.3.0.zip | helper/setup | 5 |
 | v0.3.0-listing.1 | SHA256SUMS.txt | checksum (excluded) | 1 |
 | v0.3.0 | LUNA-Settings-Reset-0.3.0.lunaaddon | add-on | 34808 |
